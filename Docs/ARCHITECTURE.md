@@ -1,6 +1,6 @@
 # Kiến trúc phần mềm đề xuất
 
-> Đây là kiến trúc đích cho MVP, không mô tả code đã tồn tại. Giữ module nhỏ và học được với người mới Unity/C#. Chưa triển khai trong phiên khởi tạo.
+> Phần trên mô tả kiến trúc đề xuất cho MVP. T-005–T-008 hiện đã triển khai một lát prototype trong `PrototypeArena`; phần dưới ghi chú khác biệt hiện có để tránh nhầm thiết kế đích với code.
 
 ## Nguyên tắc
 - Tách luật trận đấu khỏi trình bày/animation; logic gameplay quyết định HP và kết quả.
@@ -59,4 +59,10 @@ BotController ─────────┘                       ├─ Fighte
 - PlayMode: di chuyển, grounded, hitbox, pause/reset và HUD.
 - Manual build: điều khiển, trận hoàn chỉnh, offline, độ phân giải theo NFR.
 
-Chỉ áp dụng kiểm tra phù hợp từng lát; chưa có test nào chạy trong phiên này.
+Cách kiểm tra được chọn theo từng lát; kết quả chạy thực tế được ghi trong `Docs/PROGRESS.md`.
+
+## Hiện thực prototype T-008
+- `RoundManager` dùng các state Countdown/Fighting/Paused/Result; tìm fighter người chơi qua `PlayerInputController` và fighter còn lại qua `FighterHealth`.
+- Kết quả HP được đánh giá ở `FixedUpdate` sau hai `FighterCombat`; đồng hồ/countdown và phím Esc được xử lý ở `Update`.
+- HUD uGUI và EventSystem được dựng runtime từ `RoundManager`, vì vậy không lưu Canvas vào Scene. Đây là UI thử nghiệm; T-009 sẽ thay nó bằng cấu trúc HUD/menu phù hợp thiết kế.
+- D-04 vẫn là bộ thông số tạm; countdown mặc định 3 giây là lựa chọn prototype, chưa phải thông số yêu cầu đã duyệt.

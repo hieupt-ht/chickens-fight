@@ -30,7 +30,9 @@ Tệp tham chiếu gốc: `Docs/Chien_Ke_SRS_v0.1.pdf`.
 - `Docs/ARCHITECTURE.md`: mô hình đích, không có nghĩa code đã tồn tại.
 
 ## Git và môi trường
-Khảo sát ban đầu không tìm thấy `.git`; `git rev-parse` báo “not a git repository”. Unity version/package được đọc từ `ProjectSettings/ProjectVersion.txt` và `Packages/manifest.json`. Không khởi tạo Git, cài công cụ hoặc thay đổi project setting trong phiên chỉ viết tài liệu.
+Workspace là Git repository trên `main`, theo dõi `origin/main`, remote do chủ dự án cung cấp. Kiểm tra `git status` và `git remote -v` trước mọi thao tác Git. Chỉ commit/push khi được giao và bảo toàn metadata Unity.
+
+Xem phiên bản yêu cầu tại `ProjectSettings/ProjectVersion.txt`. Editor `6000.3.29f1` được tìm thấy tại `D:\workspace\Setup\Unity\Editors\6000.3.29f1\Editor\Unity.exe`. Editor đã nhận giấy phép khi mở qua Unity Hub. Coplay MCP đã kết nối với Editor qua HTTP cục bộ tại `127.0.0.1:8080` trên máy kiểm thử. Xem `Docs/PROGRESS.md` để biết kết quả gần nhất.
 
 ## Quy trình phát triển
 Nền tảng → prototype hình khối → điều khiển/di chuyển → chiến đấu → kỹ năng/combo → art/animation → AI → UI/âm thanh/hiệu ứng → QA/tối ưu/build. Mỗi lát có tiêu chí nghiệm thu, xác minh và cập nhật tiến độ.
